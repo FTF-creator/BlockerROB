@@ -23,6 +23,8 @@ public sealed class Enforcer
     private static readonly TimeSpan TickInterval = TimeSpan.FromSeconds(1);
 
     private readonly Config _config;
+    public Schedule Schedule { get; } = new();
+    private bool? _lastScheduleActive;
     private readonly Thread _thread;
     private readonly object _wake = new();
     private readonly object _operationLock = new();
@@ -164,7 +166,9 @@ public sealed class Enforcer
         }
 
         ConfigSnapshot snap = _config.Snapshot();
-        bool enabled = snap.Enabled;
+        bool active = Schedule.IsActive();
+        bool enabled = snap.Enabled && active;
+        if (_lastScheduleActive != active) { dirty = true; _lastScheduleActive = active; Log(active ? "Schedule: restrictions active (or trusted time unavailable)." : "Schedule: restrictions inactive."); }
 
         var killRules = new Dictionary<string, TargetRule>(StringComparer.OrdinalIgnoreCase);
         var netKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -247,7 +251,9 @@ public sealed class Enforcer
     {
         try
         {
+            int pid = p.Id;
             p.Kill();
+            AttemptHistory.Terminated(rule.Name, pid);
             LogThrottled("kill:" + rule.Name, $"Terminated: {rule.Name} (PID {p.Id})");
         }
         catch (InvalidOperationException)

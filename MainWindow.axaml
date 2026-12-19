@@ -10,7 +10,7 @@
   <Grid RowDefinitions="Auto,*,190" Margin="22">
     <Border Grid.Row="0" Background="{DynamicResource AppSurfaceBrush}" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1"
             CornerRadius="14" Padding="18" Margin="0,0,0,16">
-      <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+      <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto">
         <StackPanel Spacing="3">
           <TextBlock Text="Roblox Blocker" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" />
           <TextBlock x:Name="AppSubtitle" Text="Manage process, network, and launch restrictions" Foreground="{DynamicResource AppMutedTextBrush}" />
@@ -30,6 +30,14 @@
                    Foreground="{DynamicResource AppMutedTextBrush}" FontSize="12" />
         <Button x:Name="RestoreRulesButton" Grid.Row="2" Grid.Column="1" Content="Restore all rules"
                 Margin="0,6,0,0" Padding="12,6" ToolTip.Tip="Disable protection and remove Roblox Blocker firewall and launch rules." />
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="7" Margin="0,10,0,0">
+          <CheckBox x:Name="ScheduleEnabled" Content="Расписание" VerticalAlignment="Center" />
+          <TextBlock Text="С" VerticalAlignment="Center" /><TextBox x:Name="ScheduleStart" Width="62" PlaceholderText="22:00" />
+          <TextBlock Text="до" VerticalAlignment="Center" /><TextBox x:Name="ScheduleEnd" Width="62" PlaceholderText="07:00" />
+          <TextBlock Text="UTC ± минут" VerticalAlignment="Center" /><TextBox x:Name="ScheduleOffset" Width="60" PlaceholderText="180" />
+          <Button x:Name="ScheduleSave" Content="Сохранить" />
+          <Button x:Name="HistoryOpen" Content="Путь к истории" />
+        </StackPanel>
       </Grid>
     </Border>
 

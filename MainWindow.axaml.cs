@@ -65,6 +65,22 @@ public partial class MainWindow : Window
         _refreshTreeButton.Click += async (_, _) => await RebuildTreeAsync();
         _addCheckedButton.Click += (_, _) => AddCheckedFromTree();
         _clearLogButton.Click += (_, _) => _logLines.Children.Clear();
+        var scheduleEnabled = this.FindControl<CheckBox>("ScheduleEnabled")!;
+        var scheduleStart = this.FindControl<TextBox>("ScheduleStart")!;
+        var scheduleEnd = this.FindControl<TextBox>("ScheduleEnd")!;
+        var scheduleOffset = this.FindControl<TextBox>("ScheduleOffset")!;
+        var scheduleSettings = _enforcer.Schedule.Settings;
+        scheduleEnabled.IsChecked = scheduleSettings.enabled;
+        scheduleStart.Text = scheduleSettings.start;
+        scheduleEnd.Text = scheduleSettings.end;
+        scheduleOffset.Text = scheduleSettings.offset.ToString();
+        this.FindControl<Button>("ScheduleSave")!.Click += (_, _) =>
+        {
+            try { _enforcer.Schedule.Save(scheduleEnabled.IsChecked == true, scheduleStart.Text ?? "", scheduleEnd.Text ?? "", int.Parse(scheduleOffset.Text ?? "")); _enforcer.MarkDirty(); Log("Schedule saved. If trusted time is unavailable, restrictions stay active."); }
+            catch (Exception ex) { Log("Schedule error: " + ex.Message); }
+        };
+        this.FindControl<Button>("HistoryOpen")!.Click += (_, _) => Log("History file: " + AttemptHistory.FileName + " (terminated processes only; IFEO attempts are not recorded).");
+
         _themeSelector.SelectionChanged += (_, _) =>
         {
             if (_loading || _themeSelector.SelectedIndex < 0) return;

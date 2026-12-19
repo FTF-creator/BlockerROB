@@ -1,3 +1,5 @@
+> **Экспериментальная версия BlockerROB.** Основана на [AnfieldCorsair/RobloxBlocker](https://github.com/AnfieldCorsair/RobloxBlocker) и распространяется по лицензии AGPL-3.0. Добавлены прототип ежедневного расписания и частичный журнал завершённых процессов. История не фиксирует попытки, остановленные IFEO, или сетевые попытки; защита не гарантирует устойчивость к действиям администратора. Инструкция и ограничения: [ПРОТОТИП.md](ПРОТОТИП.md). Изменения требуют проверки на Windows.
+
 # Roblox Blocker
 
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
